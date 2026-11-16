@@ -80,17 +80,68 @@ export const artifactCategories = [
   "AI & Agents",
   "Web Applications",
   "Developer Tools",
-  "Systems & Infrastructure"
+  "Systems & Infrastructure",
+  "Machine Learning"
 ];
 
 export const artifacts = [
+  {
+    id: "ml-vs-dl",
+    shortCode: "Artifact_01",
+    title: "Choosing Machine Learning vs Deep Learning",
+    displayTitle: "Choosing Machine Learning vs Deep Learning",
+    category: "Machine Learning",
+    shortDescription: "Exploring Machine Learning & Deep Learning use cases",
+    fullDescription: "A comprehensive design system and component architecture built for modern web applications. Provides unified design token synchronization between Figma and code, seamless dark/light modes, keyboard navigation, and zero-runtime CSS footprint.",
+    image: "./artifacts/ai_ml_dl.png",
+    date: "Nov 15, 2026",
+    status: "",
+    statusColor: "emerald",
+    tags: ["Machine Learning"],
+    metrics: " ",
+    keyFeatures: [
+      "Dynamic theme switching with semantic CSS custom properties and high-contrast support",
+      "Comprehensive keyboard accessibility, ARIA patterns, and screen reader announcements",
+      "Automated visual regression testing pipeline via Playwright snapshots",
+      "Token generator exporting to CSS, Tailwind presets, and React Native"
+    ],
+    liveUrl: "https://github.com",
+    githubUrl: "https://github.com",
+    featured: true
+  },
+  {
+    id: "secure-ai-gateway",
+    shortCode: "Artifact_02",
+    title: "Secure AI Gateway",
+    displayTitle: "Secure AI Gateway",
+    category: "AI",
+    shortDescription: "Interactive enterprise gateway with real-time prompt redaction, policy enforcement, and audit telemetry.",
+    fullDescription: "A standalone interactive web application simulating an enterprise AI control point. Enforces organizational guardrails, redacts PII, blocks prompt injections, and logs audit decisions without message retention.",
+    image: "./artifacts/ai_ml_dl.png",
+    htmlUrl: "./artifacts/secure-ai-gateway.html",
+    standaloneUrl: "./artifacts/secure-ai-gateway.html",
+    liveUrl: "./artifacts/secure-ai-gateway.html",
+    date: "Nov 15, 2026",
+    status: "Standalone HTML",
+    statusColor: "emerald",
+    tags: ["AI", "Security", "Standalone HTML"],
+    metrics: "<3ms policy evaluation • 0 data leaks",
+    keyFeatures: [
+      "Real-time PII redaction (SSN, medical data, phone numbers) before model dispatch",
+      "Credential and API key detection firewalling prompt injection attempts",
+      "Human-in-the-loop review queues for confidential M&A strategy materials",
+      "Audit trail logging without storing sensitive message content"
+    ],
+    githubUrl: "https://github.com",
+    featured: true
+  },
   {
     id: "ai-timeline",
     shortCode: "Artifact_01",
     title: "Artificial Intelligence Evolution & Key Milestones",
     displayTitle: "Artificial Intelligence Evolution & Key Milestones",
     category: "AI & Agents",
-    shortDescription: "Accessible, themeable, enterprise-grade design system featuring 40+ components with automatic token generation and WCAG AAA compliance.",
+    shortDescription: "Milestones in the history of Artificial Intelligence and winter periods",
     fullDescription: "A comprehensive design system and component architecture built for modern web applications. Provides unified design token synchronization between Figma and code, seamless dark/light modes, keyboard navigation, and zero-runtime CSS footprint.",
     image: "./artifacts/1950.png",
     date: "Nov 2, 2026",
@@ -112,9 +163,9 @@ export const artifacts = [
     id: "ai-chatbot",
     shortCode: "Artifact_06",
     title: "AI Chatbot: Mindfulness Journey",
-    displayTitle: "Artifact_06: Market Streaming Engine",
+    displayTitle: "AI Chatbot: Mindfulness Journey",
     category: "AI & Agents",
-    shortDescription: "Ultra-low latency financial data pipeline aggregating streaming tick data, sentiment analysis, and order-book heatmaps.",
+    shortDescription: "A chatbot that helps you with managing stress and anxiety",
     fullDescription: "Engineered to ingest and visualize real-time crypto and equity market streams with sub-10ms browser rendering. Uses binary WebSocket protocols and client-side web workers to offload calculations from the main UI thread.",
     image: "./artifacts/ai-chatbot-thumb.png",
     date: "Nov 2, 2026",

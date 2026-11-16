@@ -9,7 +9,8 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  X
+  X,
+  ExternalLink
 } from 'lucide-react';
 import { artifacts } from '../data/portfolioData';
 import { getArtifactMarkdown } from '../utils/markdownLoader';
@@ -103,6 +104,20 @@ export default function ArtifactDetailPage({
         </button>
 
         <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+          {(artifact.htmlUrl || artifact.standaloneUrl) && (
+            <a
+              href={artifact.htmlUrl || artifact.standaloneUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary btn-sm"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none' }}
+              title="Open standalone HTML page in a new tab"
+            >
+              <ExternalLink size={14} />
+              <span>Launch Standalone HTML</span>
+            </a>
+          )}
+
           <button
             onClick={handleShare}
             className="btn btn-ghost btn-sm"
@@ -156,8 +171,73 @@ export default function ArtifactDetailPage({
 
       {/* Deep-Dive Content Sections */}
       <div className="artifact-detail-content-grid">
-        {/* Left Column: Markdown Rendered Content or Fallback */}
+        {/* Left Column: Embedded Standalone HTML + Markdown Rendered Content or Fallback */}
         <div className="artifact-detail-main-text">
+          {/* Embedded Standalone HTML Application if configured */}
+          {(artifact.htmlUrl || artifact.standaloneUrl) && (
+            <div
+              className="glass-card"
+              style={{
+                overflow: 'hidden',
+                borderRadius: '16px',
+                border: '1.5px solid var(--border-subtle)',
+                marginBottom: '1.5rem',
+                display: 'flex',
+                flexDirection: 'column'
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  padding: '0.75rem 1.25rem',
+                  background: 'var(--bg-surface)',
+                  borderBottom: '1px solid var(--border-subtle)',
+                  flexWrap: 'wrap',
+                  gap: '0.5rem'
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: '0.8rem',
+                    fontFamily: 'var(--font-mono)',
+                    fontWeight: 600,
+                    color: 'var(--accent-blue)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem'
+                  }}
+                >
+                  ⚡ Standalone Interactive App • {artifact.htmlUrl || artifact.standaloneUrl}
+                </span>
+                <a
+                  href={artifact.htmlUrl || artifact.standaloneUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-ghost btn-sm"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.8rem' }}
+                >
+                  <ExternalLink size={13} />
+                  <span>Open Fullscreen ↗</span>
+                </a>
+              </div>
+              <iframe
+                src={artifact.htmlUrl || artifact.standaloneUrl}
+                title={artifact.title}
+                style={{
+                  width: '100%',
+                  height: artifact.iframeHeight || '680px',
+                  border: 'none',
+                  display: 'block',
+                  background: '#0a0e17'
+                }}
+                sandbox="allow-scripts allow-forms allow-same-origin allow-popups"
+                loading="lazy"
+              />
+            </div>
+          )}
+
           {rawMarkdown ? (
             /* Rendered Markdown View */
             <div
@@ -165,8 +245,8 @@ export default function ArtifactDetailPage({
               onClick={handleContentClick}
               dangerouslySetInnerHTML={{ __html: renderedHtml }}
             />
-          ) : (
-            /* Fallback if no .md file found */
+          ) : !(artifact.htmlUrl || artifact.standaloneUrl) ? (
+            /* Fallback if no .md file and no standalone HTML found */
             <>
               <section className="artifact-detail-section">
                 <h2 className="artifact-section-heading">Overview & System Architecture</h2>
@@ -189,7 +269,7 @@ export default function ArtifactDetailPage({
                 </section>
               )}
             </>
-          )}
+          ) : null}
         </div>
 
         {/* Right Column: Specifications & Tech Stack Card */}
