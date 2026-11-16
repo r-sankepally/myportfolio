@@ -117,7 +117,7 @@ export const artifacts = [
     category: "AI",
     shortDescription: "Interactive enterprise gateway with real-time prompt redaction, policy enforcement, and audit telemetry.",
     fullDescription: "A standalone interactive web application simulating an enterprise AI control point. Enforces organizational guardrails, redacts PII, blocks prompt injections, and logs audit decisions without message retention.",
-    image: "./artifacts/ai_ml_dl.png",
+    image: "./artifacts/secureai-gateway-hero.png",
     htmlUrl: "./artifacts/secure-ai-gateway.html",
     standaloneUrl: "./artifacts/secure-ai-gateway.html",
     liveUrl: "./artifacts/secure-ai-gateway.html",
