@@ -9,7 +9,6 @@ AI bias is the tendency of a system to produce results that are systematically l
 
 # Sources of bias
 
-**Table 1.** Stages at which bias can enter an AI system (simplified summary).
 
 | Stage | What goes wrong |
 | --- | --- |
@@ -19,6 +18,8 @@ AI bias is the tendency of a system to produce results that are systematically l
 | **Objective** | The system optimizes something easy to measure, such as cost, instead of what matters, such as need |
 | **Deployment** | A tool built for one setting gets used in another |
 | **Feedback loops** | The model’s outputs shape the next round of training data |
+
+**Table 1.** Stages at which bias can enter an AI system (simplified summary).
 
 # Documented cases
 
