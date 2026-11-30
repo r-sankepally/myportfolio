@@ -94,7 +94,7 @@ export const artifacts = [
     category: "AI & Ethics",
     shortDescription: "Interactive explainer and simulation of algorithmic bias, documented real-world cases, proxy variables, and fairness metrics.",
     fullDescription: "An interactive research explainer and simulation examining where algorithmic bias originates, analyzing landmark empirical cases (Amazon hiring, Gender Shades facial analysis, COMPAS sentencing, and Optum healthcare scoring), and demonstrating why removing protected attributes fails to eliminate proxy bias.",
-    image: "./artifacts/ai-bias-hero.svg",
+    image: "./artifacts/ai-bias.png",
     htmlUrl: "./artifacts/ai-bias.html",
     standaloneUrl: "./artifacts/ai-bias.html",
     liveUrl: "./artifacts/ai-bias.html",
@@ -164,7 +164,7 @@ export const artifacts = [
   },
   {
     id: "ai-timeline",
-    shortCode: "Artifact_04",
+    shortCode: "Artifact_01",
     title: "Artificial Intelligence Evolution & Key Milestones",
     displayTitle: "Artificial Intelligence Evolution & Key Milestones",
     category: "AI & Agents",
@@ -188,7 +188,7 @@ export const artifacts = [
   },
   {
     id: "ai-chatbot",
-    shortCode: "Artifact_05",
+    shortCode: "Artifact_06",
     title: "AI Chatbot: Mindfulness Journey",
     displayTitle: "AI Chatbot: Mindfulness Journey",
     category: "AI & Agents",

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI bias: sources, evidence and mitigation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f5;
+      --ink: #1a1a1a;
+      --muted: #555555;
+      --line: #c9c9c4;
+      --accent: #1b3f73;
+      --good: #1e6b3a;
+      --bad: #9b2c22;
+      --grpb: #8a6212;
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #14171c;
+        --surface: #1b1f26;
+        --ink: #e8e6e1;
+        --muted: #a3a39d;
+        --line: #3a3f47;
+        --accent: #8fb4ee;
+        --good: #6fcf97;
+        --bad: #f08a80;
+        --grpb: #e0b04c;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #14171c;
+      --surface: #1b1f26;
+      --ink: #e8e6e1;
+      --muted: #a3a39d;
+      --line: #3a3f47;
+      --accent: #8fb4ee;
+      --good: #6fcf97;
+      --bad: #f08a80;
+      --grpb: #e0b04c;
+      color-scheme: dark
+    }
+
+    html {
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 1rem)
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 1.06rem/1.7 var(--serif);
+      -webkit-font-smoothing: antialiased
+    }
+
+    .wrap {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 0 1.25rem
+    }
+
+    a {
+      color: var(--accent)
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px
+    }
+
+    p {
+      margin: 0 0 1rem;
+      text-align: justify;
+      hyphens: auto
+    }
+
+    /* title block */
+    header.title {
+      padding: 3rem 0 1.25rem;
+      text-align: center;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .kicker {
+      font-size: .8rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 .8rem;
+      text-align: center
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 5.5vw, 2.2rem);
+      line-height: 1.2;
+      font-weight: 700;
+      margin: 0
+    }
+
+    .sub {
+      font-style: italic;
+      color: var(--muted);
+      margin: .6rem 0 .4rem;
+      text-align: center
+    }
+
+    .date {
+      font-size: .92rem;
+      color: var(--muted);
+      margin: 0;
+      text-align: center
+    }
+
+    .abstract {
+      margin: 1.5rem 0 0
+    }
+
+    .abstract h2 {
+      font-size: .85rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-align: center;
+      margin: 0 0 .5rem;
+      font-weight: 600
+    }
+
+    .abstract p {
+      font-size: .98rem;
+      line-height: 1.6;
+      margin: 0 0 .6rem
+    }
+
+    .abstract .kw {
+      font-size: .92rem;
+      text-align: left
+    }
+
+    /* figure */
+    figure {
+      margin: 1.75rem 0
+    }
+
+    .demo {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 1rem 1.1rem
+    }
+
+    .ctl {
+      margin: 0 0 .8rem;
+      padding: 0;
+      border: 0
+    }
+
+    .ctl legend,
+    .ctl label.t {
+      display: block;
+      font-size: .88rem;
+      font-weight: 600;
+      margin: 0 0 .3rem;
+      padding: 0
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem
+    }
+
+    button.pill {
+      font: inherit;
+      font-size: .88rem;
+      padding: .3rem .75rem;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      border-radius: 2px
+    }
+
+    button.pill:hover {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    button.pill[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink)
+    }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--accent)
+    }
+
+    .out {
+      border-top: 1px solid var(--line);
+      padding-top: .8rem;
+      margin-top: .9rem
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr 3rem;
+      align-items: center;
+      gap: .6rem;
+      font-size: .92rem;
+      margin: 0 0 .45rem
+    }
+
+    .track {
+      height: 12px;
+      background: var(--line)
+    }
+
+    .fill {
+      height: 100%;
+      width: 0;
+      transition: width .25s
+    }
+
+    .verdict {
+      font-weight: 600;
+      margin: .7rem 0 .1rem;
+      color: var(--c);
+      font-size: .95rem
+    }
+
+    .why {
+      font-size: .9rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0;
+      text-align: left
+    }
+
+    figcaption {
+      font-size: .88rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-top: .6rem
+    }
+
+    figcaption b {
+      color: var(--ink)
+    }
+
+    /* toolbar */
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .4rem;
+      margin: 1.25rem 0 .5rem;
+      font-size: .85rem
+    }
+
+    .bar .lbl {
+      color: var(--muted);
+      margin-right: .2rem
+    }
+
+    .bar button.pill {
+      font-size: .82rem;
+      padding: .2rem .6rem
+    }
+
+    /* article */
+    article {
+      counter-reset: sec
+    }
+
+    article h2 {
+      font-size: 1.2rem;
+      line-height: 1.3;
+      font-weight: 700;
+      margin: 2.2rem 0 .6rem
+    }
+
+    article h2:not(.nonum) {
+      counter-increment: sec
+    }
+
+    article h2:not(.nonum)::before {
+      content: counter(sec) ".\2002"
+    }
+
+    article ul {
+      padding-left: 1.3rem;
+      margin: 0 0 1rem
+    }
+
+    article li {
+      margin-bottom: .35rem
+    }
+
+    .scroll {
+      overflow-x: auto;
+      margin: .4rem 0 1.2rem
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: .95rem;
+      min-width: 30rem;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink)
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: .45rem .6rem;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line)
+    }
+
+    thead th {
+      border-bottom: 1px solid var(--ink)
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0
+    }
+
+    sup,
+    .cite {
+      font-size: .9em
+    }
+
+    article ol.refs {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1rem;
+      font-size: .95rem;
+      line-height: 1.55
+    }
+
+    article ol.refs li {
+      padding-left: 2.4rem;
+      text-indent: -2.4rem;
+      margin-bottom: .6rem;
+      word-break: break-word
+    }
+
+    article ol.refs li::before {
+      content: "[" attr(data-n) "]";
+      display: inline-block;
+      width: 2.4rem;
+      text-indent: 0;
+      color: var(--muted)
+    }
+
+    article ol.refs li:target {
+      background: color-mix(in srgb, var(--accent) 12%, transparent)
+    }
+
+    #src {
+      display: none;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font: .85rem/1.65 var(--mono);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 1rem;
+      margin: 1rem 0 4rem;
+      overflow-x: auto
+    }
+
+    body.source #doc {
+      display: none
+    }
+
+    body.source #src {
+      display: block
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      margin: 2rem 0 4rem;
+      padding-top: .8rem;
+      font-size: .85rem;
+      color: var(--muted)
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="title">
+      <h1>AI bias: sources, evidence and mitigation</h1>
+      <p class="sub">A review of documented cases, with an interactive simulation</p>
+      <p class="date">November 29, 2026</p>
+    </header>
+
+    <figure id="fig1">
+      <div class="demo">
+        <fieldset class="ctl">
+          <legend>Training signal</legend>
+          <div class="chips" id="c-labels"><button type="button" class="pill" data-v="past" aria-pressed="true">Past
+              hiring decisions</button><button type="button" class="pill" data-v="skills" aria-pressed="false">Skills
+              test only</button></div>
+        </fieldset>
+        <fieldset class="ctl">
+          <legend>Group attribute</legend>
+          <div class="chips" id="c-attr"><button type="button" class="pill" data-v="hidden" aria-pressed="true">Hidden
+              from the model</button><button type="button" class="pill" data-v="visible" aria-pressed="false">Visible to
+              the model</button></div>
+        </fieldset>
+        <div class="ctl"><label class="t" for="rate">Share of candidates hired: <output
+              id="rv">25%</output></label><input type="range" id="rate" min="10" max="50" step="5" value="25"></div>
+        <div class="out" aria-live="polite">
+          <div class="row"><span>Group A</span>
+            <div class="track">
+              <div class="fill" id="fa" style="background:var(--accent)"></div>
+            </div><span id="pa"></span>
+          </div>
+          <div class="row"><span>Group B</span>
+            <div class="track">
+              <div class="fill" id="fb" style="background:var(--grpb)"></div>
+            </div><span id="pb"></span>
+          </div>
+          <div class="verdict" id="verdict"></div>
+          <p class="why" id="why"></p>
+        </div>
+      </div>
+      <figcaption><b>Figure 1.</b> Simulated hiring outcomes (n = 1,000; 500 per group; fixed random seed). Skill is
+        drawn from the same normal distribution for both groups (mean 60, SD 15). When the model learns from past
+        decisions, Group B scores are reduced by 8 points if the group attribute is visible and by 6 points if it is
+        hidden, to represent leakage through a proxy such as postcode. The 0.8 reference is the four-fifths rule of
+        thumb <a href="#ref1">[1]</a>. The data are synthetic and illustrate the mechanism; they are not empirical
+        results.</figcaption>
+    </figure>
+
+    <div class="bar" role="group" aria-label="Article view">
+      <span class="lbl">View:</span>
+      <button type="button" class="pill" id="vr" aria-pressed="true">Rendered</button>
+      <button type="button" class="pill" id="vm" aria-pressed="false">Markdown</button>
+      <button type="button" class="pill" id="cp">Copy markdown</button>
+    </div>
+
+    <main>
+      <article id="doc"></article>
+      <pre id="src" tabindex="0"></pre>
+    </main>
+    <footer>Sources were checked against the original publications or the publishers’ pages on November 29, 2026.
+    </footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+  <script>
+    (function () {
+      var $ = function (i) { return document.getElementById(i) };
+      var md = $("md").textContent.trim(), doc = $("doc"), src = $("src");
+      src.textContent = md;
+
+      /* render markdown */
+      if (window.marked) {
+        doc.innerHTML = marked.parse(md);
+        Array.prototype.forEach.call(doc.querySelectorAll("a"), function (a) {
+          if ((a.getAttribute("href") || "").charAt(0) !== "#") { a.target = "_blank"; a.rel = "noopener noreferrer" }
+        });
+        Array.prototype.forEach.call(doc.querySelectorAll("table"), function (t) {
+          var w = document.createElement("div"); w.className = "scroll"; t.parentNode.insertBefore(w, t); w.appendChild(t);
+        });
+        Array.prototype.forEach.call(doc.querySelectorAll("h2"), function (h) {
+          if (h.textContent.trim() === "References") {
+            h.classList.add("nonum");
+            var ol = h.nextElementSibling;
+            if (ol && ol.tagName === "OL") {
+              ol.className = "refs";
+              Array.prototype.forEach.call(ol.children, function (li, i) { li.id = "ref" + (i + 1); li.setAttribute("data-n", i + 1) })
+            }
+          }
+        });
+      } else { document.body.classList.add("source") }
+
+      /* view toggle + copy */
+      function view(s) { document.body.classList.toggle("source", s); $("vr").setAttribute("aria-pressed", String(!s)); $("vm").setAttribute("aria-pressed", String(s)) }
+      $("vr").addEventListener("click", function () { view(false) });
+      $("vm").addEventListener("click", function () { view(true) });
+      $("cp").addEventListener("click", function () {
+        var b = $("cp");
+        function done(ok) { b.textContent = ok ? "Copied" : "Copy failed"; setTimeout(function () { b.textContent = "Copy markdown" }, 1800) }
+        try { navigator.clipboard.writeText(md).then(function () { done(true) }, function () { done(false) }) } catch (e) { done(false) }
+      });
+
+      /* hiring simulation: fixed seed so results are repeatable */
+      function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
+      var rand = rng(2026), N = 1000, cand = [];
+      function gauss() { return Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand()) }
+      for (var i = 0; i < N; i++)cand.push({ g: i % 2, skill: 60 + 15 * gauss() });
+      var st = { labels: "past", attr: "hidden" };
+
+      function run() {
+        var rate = +$("rate").value; $("rv").textContent = rate + "%";
+        var pen = st.labels === "past" ? (st.attr === "visible" ? 8 : 6) : 0;
+        var ranked = cand.map(function (c) { return { g: c.g, s: c.skill - (c.g === 1 ? pen : 0) } }).sort(function (a, b) { return b.s - a.s });
+        var k = Math.round(N * rate / 100), hired = [0, 0];
+        for (var j = 0; j < k; j++)hired[ranked[j].g]++;
+        var ra = hired[0] / (N / 2), rb = hired[1] / (N / 2), ratio = ra ? rb / ra : 0;
+        $("fa").style.width = Math.min(100, ra * 100) + "%"; $("fb").style.width = Math.min(100, rb * 100) + "%";
+        $("pa").textContent = Math.round(ra * 100) + "%"; $("pb").textContent = Math.round(rb * 100) + "%";
+        var ok = ratio >= 0.8;
+        $("verdict").style.setProperty("--c", ok ? "var(--good)" : "var(--bad)");
+        $("verdict").textContent = "Selection-rate ratio (B/A) = " + ratio.toFixed(2) + (ok ? ", at or above the 0.8 reference." : ", below the 0.8 reference.");
+        $("why").textContent = st.labels === "skills"
+          ? "The model ignores past decisions and ranks by skill alone, so equal skill gives roughly equal outcomes."
+          : st.attr === "visible"
+            ? "The past decisions marked Group B down, and the model learned that pattern directly from the group attribute."
+            : "The group attribute is hidden, but a proxy such as postcode still lets the model reproduce most of the old pattern.";
+      }
+      function wire(id, key) {
+        var box = $(id);
+        Array.prototype.forEach.call(box.children, function (b) {
+          b.addEventListener("click", function () {
+            st[key] = b.getAttribute("data-v");
+            Array.prototype.forEach.call(box.children, function (x) { x.setAttribute("aria-pressed", String(x === b)) });
+            run();
+          });
+        });
+      }
+      wire("c-labels", "labels"); wire("c-attr", "attr");
+      $("rate").addEventListener("input", run);
+      run();
+    })();
+  </script>
+</body>
+
+</html>
