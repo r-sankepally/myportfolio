@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+  <title id="t">AI Bias: Sources, Evidence and Mitigation</title>
+  <desc id="d">An interactive simulation and review of algorithmic bias, proxy leakage, and fairness metrics.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="barA" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="barB" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  </style>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Subtle Grid Accent -->
+  <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+    <line x1="100" y1="0" x2="100" y2="630"/>
+    <line x1="300" y1="0" x2="300" y2="630"/>
+    <line x1="500" y1="0" x2="500" y2="630"/>
+    <line x1="700" y1="0" x2="700" y2="630"/>
+    <line x1="900" y1="0" x2="900" y2="630"/>
+    <line x1="1100" y1="0" x2="1100" y2="630"/>
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/>
+    <line x1="0" y1="360" x2="1200" y2="360"/>
+    <line x1="0" y1="480" x2="1200" y2="480"/>
+  </g>
+
+  <!-- Header Section -->
+  <g transform="translate(80, 85)">
+    <rect x="0" y="-28" width="170" height="26" rx="13" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="85" y="-11" font-size="12" font-weight="700" fill="#93c5fd" text-anchor="middle" letter-spacing="1">AI &amp; ETHICS · EXPLAINER</text>
+    <text x="0" y="32" font-size="44" font-weight="800" fill="#f8fafc">AI Bias: Sources, Evidence &amp; Mitigation</text>
+    <text x="0" y="68" font-size="20" fill="#94a3b8">Interactive simulation of proxy leakage, training label bias, and the 4/5ths fairness rule.</text>
+  </g>
+
+  <!-- Simulation Visualization Card (Left & Center) -->
+  <g transform="translate(80, 205)">
+    <!-- Card Frame -->
+    <rect width="680" height="340" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+
+    <!-- Simulation Header Controls Simulation -->
+    <text x="30" y="38" font-size="14" font-weight="700" fill="#e2e8f0" letter-spacing="0.5">TRAINING SIGNAL &amp; PROXY LEAKAGE SIMULATION</text>
+    <rect x="30" y="55" width="170" height="32" rx="6" fill="#0f172a" stroke="#475569"/>
+    <text x="115" y="76" font-size="12" font-weight="600" fill="#38bdf8" text-anchor="middle">Past Decisions (Biased)</text>
+
+    <rect x="212" y="55" width="180" height="32" rx="6" fill="#0f172a" stroke="#475569"/>
+    <text x="302" y="76" font-size="12" font-weight="600" fill="#cbd5e1" text-anchor="middle">Group Attribute: Hidden</text>
+
+    <rect x="404" y="55" width="245" height="32" rx="6" fill="#0f172a" stroke="#475569"/>
+    <text x="526" y="76" font-size="12" font-weight="600" fill="#f59e0b" text-anchor="middle">Leakage via Postcode Proxy: -6 pts</text>
+
+    <!-- Comparison Outcome Bars -->
+    <!-- Group A -->
+    <text x="30" y="132" font-size="14" font-weight="700" fill="#cbd5e1">Group A</text>
+    <rect x="110" y="116" width="460" height="22" rx="4" fill="#0f172a"/>
+    <rect x="110" y="116" width="310" height="22" rx="4" fill="url(#barA)"/>
+    <text x="585" y="133" font-size="15" font-weight="700" fill="#60a5fa" class="mono">33%</text>
+
+    <!-- Group B -->
+    <text x="30" y="180" font-size="14" font-weight="700" fill="#cbd5e1">Group B</text>
+    <rect x="110" y="164" width="460" height="22" rx="4" fill="#0f172a"/>
+    <rect x="110" y="164" width="158" height="22" rx="4" fill="url(#barB)"/>
+    <text x="585" y="181" font-size="15" font-weight="700" fill="#fde047" class="mono">17%</text>
+
+    <!-- Threshold Reference Line -->
+    <line x1="110" y1="215" x2="650" y2="215" stroke="#334155" stroke-dasharray="4"/>
+
+    <!-- Verdict Banner -->
+    <rect x="30" y="235" width="620" height="75" rx="10" fill="#450a0a" stroke="#991b1b" stroke-width="1.2"/>
+    <circle cx="56" cy="272" r="14" fill="#dc2626"/>
+    <text x="56" y="278" font-size="16" font-weight="900" fill="#ffffff" text-anchor="middle">!</text>
+    <text x="82" y="263" font-size="15" font-weight="700" fill="#fca5a5">Selection-rate ratio (B/A) = 0.51 — Below 0.80 Four-Fifths Reference</text>
+    <text x="82" y="289" font-size="13" fill="#fecaca">Hiding the group attribute failed to prevent bias: proxy correlation preserved historical disparity.</text>
+  </g>
+
+  <!-- Landmark Case Studies Sidebar Card (Right) -->
+  <g transform="translate(790, 205)">
+    <rect width="330" height="340" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="24" y="38" font-size="14" font-weight="700" fill="#e2e8f0" letter-spacing="0.5">4 DOCUMENTED EMPIRICAL CASES</text>
+
+    <!-- Case 1: Amazon -->
+    <g transform="translate(24, 60)">
+      <rect width="282" height="54" rx="8" fill="#0f172a" stroke="#334155"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#38bdf8">Amazon Hiring Tool (2018)</text>
+      <text x="14" y="40" font-size="11.5" fill="#94a3b8">Penalized résumés containing "women's"</text>
+    </g>
+
+    <!-- Case 2: Gender Shades -->
+    <g transform="translate(24, 126)">
+      <rect width="282" height="54" rx="8" fill="#0f172a" stroke="#334155"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#ec4899">Gender Shades Facial Analysis</text>
+      <text x="14" y="40" font-size="11.5" fill="#94a3b8">34.7% error on darker women vs 0.8% men</text>
+    </g>
+
+    <!-- Case 3: COMPAS Recidivism -->
+    <g transform="translate(24, 192)">
+      <rect width="282" height="54" rx="8" fill="#0f172a" stroke="#334155"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#a855f7">COMPAS Criminal Justice (2016)</text>
+      <text x="14" y="40" font-size="11.5" fill="#94a3b8">2x false positive risk score for Black defendants</text>
+    </g>
+
+    <!-- Case 4: Optum Healthcare -->
+    <g transform="translate(24, 258)">
+      <rect width="282" height="54" rx="8" fill="#0f172a" stroke="#334155"/>
+      <text x="14" y="22" font-size="13" font-weight="700" fill="#10b981">Optum Healthcare Algorithm</text>
+      <text x="14" y="40" font-size="11.5" fill="#94a3b8">Cost proxy biased care access from 46.5% to 17.7%</text>
+    </g>
+  </g>
+
+  <!-- Footer Tagline -->
+  <g transform="translate(80, 580)">
+    <text x="0" y="0" font-size="13" fill="#64748b">Kleinberg &amp; Chouldechova Impossibility Theorems · NIST SP 1270 AI Bias Standard · 29 C.F.R. § 1607.4(D)</text>
+  </g>
+</svg>

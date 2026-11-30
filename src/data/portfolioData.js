@@ -77,6 +77,7 @@ export const experienceTimeline = [
 
 export const artifactCategories = [
   "All",
+  "AI & Ethics",
   "AI & Agents",
   "Web Applications",
   "Developer Tools",
@@ -86,8 +87,34 @@ export const artifactCategories = [
 
 export const artifacts = [
   {
-    id: "ml-vs-dl",
+    id: "ai-bias",
     shortCode: "Artifact_01",
+    title: "AI Bias: Sources, Evidence & Mitigation",
+    displayTitle: "AI Bias: Sources, Evidence & Mitigation",
+    category: "AI & Ethics",
+    shortDescription: "Interactive explainer and simulation of algorithmic bias, documented real-world cases, proxy variables, and fairness metrics.",
+    fullDescription: "An interactive research explainer and simulation examining where algorithmic bias originates, analyzing landmark empirical cases (Amazon hiring, Gender Shades facial analysis, COMPAS sentencing, and Optum healthcare scoring), and demonstrating why removing protected attributes fails to eliminate proxy bias.",
+    image: "./artifacts/ai-bias-hero.svg",
+    htmlUrl: "./artifacts/ai-bias.html",
+    standaloneUrl: "./artifacts/ai-bias.html",
+    liveUrl: "./artifacts/ai-bias.html",
+    date: "Nov 29, 2026",
+    status: "Interactive Explainer",
+    statusColor: "blue",
+    tags: ["AI & Ethics", "Algorithmic Bias", "Fairness Metrics", "Simulation"],
+    metrics: "n=1,000 simulation • 4 landmark cases • 4/5ths rule analysis",
+    keyFeatures: [
+      "Interactive hiring decision simulator demonstrating proxy variable leakage under biased historical labels",
+      "In-depth analysis of 4 landmark cases: Amazon recruiting, Gender Shades, COMPAS recidivism, and healthcare cost scoring",
+      "Mathematical analysis of fairness trade-offs (Kleinberg & Chouldechova impossibility theorems)",
+      "Actionable organizational mitigation checklist across data collection, testing, monitoring, and governance"
+    ],
+    githubUrl: "https://github.com",
+    featured: true
+  },
+  {
+    id: "ml-vs-dl",
+    shortCode: "Artifact_02",
     title: "Choosing Machine Learning vs Deep Learning",
     displayTitle: "Choosing Machine Learning vs Deep Learning",
     category: "Machine Learning",
@@ -111,7 +138,7 @@ export const artifacts = [
   },
   {
     id: "secure-ai-gateway",
-    shortCode: "Artifact_02",
+    shortCode: "Artifact_03",
     title: "Secure AI Gateway",
     displayTitle: "Secure AI Gateway",
     category: "AI",
@@ -137,7 +164,7 @@ export const artifacts = [
   },
   {
     id: "ai-timeline",
-    shortCode: "Artifact_01",
+    shortCode: "Artifact_04",
     title: "Artificial Intelligence Evolution & Key Milestones",
     displayTitle: "Artificial Intelligence Evolution & Key Milestones",
     category: "AI & Agents",
@@ -161,7 +188,7 @@ export const artifacts = [
   },
   {
     id: "ai-chatbot",
-    shortCode: "Artifact_06",
+    shortCode: "Artifact_05",
     title: "AI Chatbot: Mindfulness Journey",
     displayTitle: "AI Chatbot: Mindfulness Journey",
     category: "AI & Agents",
